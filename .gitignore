@@ -1,0 +1,25 @@
+# OS 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 에디터 설정
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 의존성 / 빌드 산출물
+node_modules/
+dist/
+build/
+coverage/
+
+# 로그 / 환경 변수
+*.log
+npm-debug.log*
+.env
+.env.*
+
+# Claude Code 로컬 설정
+.claude/settings.local.json

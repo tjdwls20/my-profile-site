@@ -1,0 +1,153 @@
+/* Tailwind로 처리하기 어려운 보조 스타일 */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* 섹션 공통 여백 */
+.section {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.section-title {
+  margin-bottom: 3rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+
+/* 그라데이션 텍스트 / 배경 */
+.gradient-text {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+}
+
+/* 네비게이션 링크 */
+.nav-link {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #64748b;
+  transition: color 0.2s, background-color 0.2s;
+}
+.nav-link:hover,
+.nav-link.active {
+  color: #1d4ed8;
+  background-color: rgba(37, 99, 235, 0.1);
+}
+.dark .nav-link {
+  color: #94a3b8;
+}
+.dark .nav-link:hover,
+.dark .nav-link.active {
+  color: #93c5fd;
+  background-color: rgba(37, 99, 235, 0.15);
+}
+
+.mobile-link {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-weight: 500;
+  color: #334155;
+}
+.dark .mobile-link {
+  color: #cbd5e1;
+  border-bottom-color: #1e293b;
+}
+
+/* 헤더 스크롤 시 그림자 */
+#header.scrolled {
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06);
+}
+.dark #header.scrolled {
+  background-color: rgba(2, 6, 23, 0.8);
+  box-shadow: 0 1px 0 rgba(148, 163, 184, 0.1);
+}
+
+/* 버튼 */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  box-shadow: 0 10px 25px -10px rgba(37, 99, 235, 0.6);
+}
+.btn-secondary {
+  color: #334155;
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+}
+.dark .btn-secondary {
+  color: #e2e8f0;
+  background-color: #0f172a;
+  border-color: #334155;
+}
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+/* 카드 */
+.card {
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow: 0 20px 40px -20px rgba(37, 99, 235, 0.35);
+}
+.dark .card {
+  background-color: #0f172a;
+  border-color: #1e293b;
+}
+
+/* 스크롤 reveal 애니메이션 */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 움직임 축소 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

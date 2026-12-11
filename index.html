@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>홍길동 | 프론트엔드 개발자</title>
+  <meta name="description" content="나만의 프로필 웹사이트" />
+
+  <!-- 다크모드 깜빡임 방지: 저장된 테마를 본문 렌더 전에 적용 -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 antialiased">
+
+  <!-- Header / Navigation -->
+  <header id="header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
+      <a href="#home" class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+        <span class="gradient-text">HG</span>.dev
+      </a>
+
+      <div class="flex items-center gap-2">
+        <ul class="hidden items-center gap-1 md:flex" id="nav-links">
+          <li><a href="#about" class="nav-link">소개</a></li>
+          <li><a href="#skills" class="nav-link">기술</a></li>
+          <li><a href="#projects" class="nav-link">프로젝트</a></li>
+          <li><a href="#contact" class="nav-link">연락처</a></li>
+        </ul>
+
+        <button id="theme-toggle" type="button" aria-label="다크모드 전환"
+          class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white/70 backdrop-blur transition hover:scale-105 dark:border-slate-700 dark:bg-slate-900/70">
+          <svg class="h-5 w-5 hidden dark:block text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364-.707-.707M6.343 6.343l-.707-.707m12.728 0-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="h-5 w-5 block dark:hidden text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button id="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"
+          class="grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white/70 backdrop-blur md:hidden dark:border-slate-700 dark:bg-slate-900/70">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white/95 backdrop-blur md:hidden dark:border-slate-800 dark:bg-slate-950/95">
+      <ul class="flex flex-col px-4 py-3">
+        <li><a href="#about" class="mobile-link">소개</a></li>
+        <li><a href="#skills" class="mobile-link">기술</a></li>
+        <li><a href="#projects" class="mobile-link">프로젝트</a></li>
+        <li><a href="#contact" class="mobile-link">연락처</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="relative flex min-h-screen items-center overflow-hidden pt-24">
+      <div class="pointer-events-none absolute -top-32 left-1/2 h-[480px] w-[480px] -translate-x-1/2 rounded-full bg-blue-400/20 blur-3xl dark:bg-blue-600/20"></div>
+
+      <div class="mx-auto grid w-full max-w-5xl items-center gap-12 px-4 sm:px-6 md:grid-cols-[1fr_auto]">
+        <div class="reveal">
+          <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600 dark:border-blue-900 dark:bg-blue-950 dark:text-blue-300">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span>
+            <span id="hero-status">Open to work</span>
+          </p>
+          <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+            안녕하세요, <br class="sm:hidden" /><span class="gradient-text" id="hero-name"></span>입니다
+          </h1>
+          <p class="mt-4 text-lg font-medium text-slate-500 dark:text-slate-400" id="hero-role"></p>
+          <p class="mt-6 max-w-xl leading-relaxed text-slate-600 dark:text-slate-400" id="hero-tagline"></p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#projects" class="btn-primary">프로젝트 보기</a>
+            <a href="#contact" class="btn-secondary">연락하기</a>
+          </div>
+        </div>
+
+        <div class="reveal mx-auto md:mx-0">
+          <div class="relative h-56 w-56 sm:h-64 sm:w-64">
+            <div class="gradient-bg absolute inset-0 rotate-6 rounded-3xl opacity-80"></div>
+            <div class="absolute inset-0 grid place-items-center rounded-3xl bg-white shadow-xl shadow-blue-500/10 dark:bg-slate-900">
+              <span class="gradient-text text-7xl font-extrabold" id="avatar-initial"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <h2 class="section-title">About</h2>
+        <div class="reveal grid gap-8 md:grid-cols-[1fr_2fr]">
+          <h3 class="text-2xl font-bold text-slate-900 dark:text-white">소개</h3>
+          <div class="space-y-4 leading-relaxed text-slate-600 dark:text-slate-400" id="about-text"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section bg-white dark:bg-slate-900/50">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <h2 class="section-title">Skills</h2>
+        <div class="reveal grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <h2 class="section-title">Projects</h2>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section bg-white dark:bg-slate-900/50">
+      <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+        <h2 class="section-title">Contact</h2>
+        <p class="reveal mb-8 text-slate-600 dark:text-slate-400">새로운 기회나 협업에 대한 이야기는 언제나 환영입니다.</p>
+        <div class="reveal flex flex-col justify-center gap-3 sm:flex-row" id="contact-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 py-8 text-center text-sm text-slate-500 dark:border-slate-800">
+    <p>&copy; <span id="year"></span> <span id="footer-name"></span>. Built with HTML, CSS, JavaScript &amp; Tailwind CSS.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
